@@ -44,7 +44,7 @@ module Pastel
           if scanner.scan(/^0?m/) # reset
             unpack_ansi(ansi_stack) { |attr, name| state[attr] = name }
             ansi_stack = []
-          elsif scanner.scan(/^([1-9;:]+)m/)
+          elsif scanner.scan(/^([0-9;:]+)m/)
             # ansi codes separated by text
             if !text_chunk.empty? && !ansi_stack.empty?
               unpack_ansi(ansi_stack) { |attr, name| state[attr] = name }

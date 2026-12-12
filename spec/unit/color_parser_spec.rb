@@ -13,6 +13,21 @@ RSpec.describe Pastel::ColorParser, "::parse" do
     ])
   end
 
+  it "parses colors with codes containing a zero digit" do
+    expect(parser.parse("\e[30mfoo\e[0m")).to eq([
+      {foreground: :black, text: "foo"}
+    ])
+    expect(parser.parse("\e[90mfoo\e[0m")).to eq([
+      {foreground: :bright_black, text: "foo"}
+    ])
+    expect(parser.parse("\e[40mfoo\e[0m")).to eq([
+      {background: :on_black, text: "foo"}
+    ])
+    expect(parser.parse("\e[100mfoo\e[0m")).to eq([
+      {background: :on_bright_black, text: "foo"}
+    ])
+  end
+
   it "parses simple color and style" do
     expect(parser.parse("\e[32;1mfoo\e[0m")).to eq([
       {foreground: :green, style: :bold, text: "foo"}
